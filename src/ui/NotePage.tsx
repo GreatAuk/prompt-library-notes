@@ -7,21 +7,22 @@ type Props = {
   page: number
   total: number
   lang: Lang
-  group: string
+  /** "Phase · Category" in the current language. */
+  phaseCategory: string
   dogEared: boolean
   onToggleDogEar(): void
   onOpenContents(): void
   onRandom(): void
 }
 
-export function NotePage({ note, page, total, lang, group, dogEared, onToggleDogEar, onOpenContents, onRandom }: Props) {
+export function NotePage({ note, page, total, lang, phaseCategory, dogEared, onToggleDogEar, onOpenContents, onRandom }: Props) {
   const t = note.text[lang]
   const s = strings[lang]
   const body = useFit<HTMLDivElement>(`${note.id}:${lang}`)
   return (
     <article className="paper note" lang={lang === 'zh' ? 'zh-CN' : 'en'}>
-      <button className="note-stamp" onClick={onOpenContents} aria-label={s.contents}>
-        {group}
+      <button className="note-head" onClick={onOpenContents} aria-label={s.contents}>
+        <span className="note-stamp">{phaseCategory}</span>
       </button>
       <button className={`dogear${dogEared ? ' on' : ''}`} onClick={onToggleDogEar} aria-label={s.dogEar} aria-pressed={dogEared} />
       {note.starter !== null && (
@@ -44,7 +45,7 @@ export function NotePage({ note, page, total, lang, group, dogEared, onToggleDog
         </p>
       </div>
       <footer className="note-foot">
-        <button className="note-dice" onClick={onRandom} aria-label={s.random}>
+        <button className="note-dice" onClick={onRandom} aria-label={s.randomFlip}>
           <Dice />
         </button>
         <span className="note-num">

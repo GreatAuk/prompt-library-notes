@@ -53,7 +53,7 @@ export function Contents({ lang, phases, currentPhase, onlyDogEared, onToggleOnl
       </nav>
       <div className="contents-divider" role="tabpanel" style={color(phase.phase)}>
         {phase.categories.map((c) => (
-          <div key={c.category} className="contents-card">
+          <div key={c.category} className="contents-category">
             <h2>{c.label}</h2>
             {c.entries.map((e) => (
               <button key={e.id} className={`contents-entry${e.current ? ' current' : ''}`} onClick={() => onPick(e.page)} aria-current={e.current ? 'page' : undefined}>

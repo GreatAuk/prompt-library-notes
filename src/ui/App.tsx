@@ -30,7 +30,7 @@ export function App({ notebook, snapshot }: { notebook: Notebook; snapshot: Snap
           page={i + 1}
           total={notes.length}
           lang={lang}
-          group={`${labels[lang].phase[note.phase]} · ${labels[lang].category[note.category]}`}
+          phaseCategory={`${labels[lang].phase[note.phase]} · ${labels[lang].category[note.category]}`}
           dogEared={dogEars.has(note.id)}
           onToggleDogEar={() => {
             // only the page on top receives taps, so it is the current one

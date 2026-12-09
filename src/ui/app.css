@@ -52,8 +52,9 @@ h1, h2, p { margin: 0; }
 }
 
 /* ---------- note page ---------- */
+.note-head { position: absolute; top: 0; left: 0; right: 64px; height: 62px; z-index: 2; text-align: left; }
 .note-stamp {
-  position: absolute; top: 22px; left: 20px; z-index: 2;
+  position: absolute; top: 22px; left: 20px;
   font-size: 13px; letter-spacing: 0.06em; color: var(--muted);
   border: 1.4px solid #9aa3ad; border-radius: 3px; padding: 3px 8px; background: var(--paper);
   transform: rotate(-1deg);
@@ -137,10 +138,10 @@ h1, h2, p { margin: 0; }
   position: absolute; top: 112px; left: 10px; right: 10px; bottom: 0; background: var(--tab);
   padding: 14px 12px 40px; overflow-y: auto; overscroll-behavior: contain; z-index: 1; user-select: none;
 }
-.contents-card { background: #fffef8; border-radius: 6px; padding: 10px 12px 6px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
-.contents-card h2 { margin: 0 0 4px; font-size: 13px; color: #8a8f96; font-weight: 400; letter-spacing: 0.06em; }
+.contents-category { background: #fffef8; border-radius: 6px; padding: 10px 12px 6px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
+.contents-category h2 { margin: 0 0 4px; font-size: 13px; color: #8a8f96; font-weight: 400; letter-spacing: 0.06em; }
 .contents-entry { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 7px 0; border-top: 1px dashed #e4e1d6; font-size: 16px; }
-.contents-card h2 + .contents-entry { border-top: 0; }
+.contents-category h2 + .contents-entry { border-top: 0; }
 .contents-entry.current .contents-title { background: linear-gradient(104deg, transparent 1%, var(--highlight) 3%, var(--highlight) 97%, transparent 99%); }
 .contents-page { width: 22px; text-align: right; color: #9aa3ad; font-size: 13px; flex: none; }
 .contents-title { flex: 1; }
