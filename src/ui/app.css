@@ -97,7 +97,40 @@ h1, h2, p { margin: 0; }
 }
 .note-why code { font-family: inherit; border: 1.3px solid #a49c5e; border-radius: 5px 3px 6px 4px; padding: 0 4px; white-space: nowrap; }
 .note-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; display: flex; align-items: center; justify-content: center; }
-.note-dice { position: absolute; left: 18px; padding: 8px; color: var(--muted); }
+/* ---------- dice ---------- */
+.note-dice { position: absolute; right: 12px; width: 48px; height: 48px; display: grid; place-items: center; }
+.dice-stage { --s: 22px; position: relative; display: block; width: var(--s); height: var(--s); perspective: 220px; }
+.dice-shadow {
+  position: absolute; left: -4px; right: -4px; bottom: -9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 30, 10, 0.55), transparent); opacity: 0.45;
+}
+.dice-hop, .dice-tilt, .dice-cube, .dice-light { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.dice-tilt { transform: rotateX(-26deg) rotateY(-36deg); }
+.dice-face, .dice-light b {
+  position: absolute; inset: 0; display: block; border-radius: 4px; backface-visibility: hidden;
+}
+.dice-face {
+  display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; padding: 3.5px;
+  background: radial-gradient(circle at 30% 25%, #fffef7, #f3ecd6 65%, #e4dabc);
+  box-shadow: inset 0 0 0 0.6px rgba(120, 100, 50, 0.4), inset -2px -2px 3px rgba(150, 125, 70, 0.35), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.9);
+}
+.dice-face i { display: block; width: 4.4px; height: 4.4px; border-radius: 50%; }
+.dice-face .pip {
+  background: radial-gradient(circle at 65% 70%, #55524c 0, #1d1c1a 55%, #0e0d0c);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 0.5px 0 rgba(255, 255, 255, 0.8);
+}
+.dice-face.front, .dice-light .front { transform: translateZ(calc(var(--s) / 2)); }
+.dice-face.back { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.dice-face.right, .dice-light .right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.dice-face.left { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.dice-face.top, .dice-light .top { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.dice-face.bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.dice-light { pointer-events: none; transition: opacity 0.2s; }
+.dice-light.off { opacity: 0; transition-duration: 0.05s; }
+.dice-light b { margin: -0.3px; }
+.dice-light .front { background: rgba(120, 95, 40, 0.1); }
+.dice-light .right { background: linear-gradient(to right, rgba(90, 65, 20, 0.18), rgba(90, 65, 20, 0.34)); }
+.dice-light .top { background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1)); }
 .note-num { font-size: 16px; color: var(--muted); background: var(--paper); padding: 0 6px; }
 
 .dogear { position: absolute; top: 0; right: 0; width: 64px; height: 64px; z-index: 5; }

@@ -1,4 +1,5 @@
 import type { Lang, Note } from '../data/snapshot.ts'
+import { Dice } from './Dice.tsx'
 import { strings } from './strings.ts'
 import { useFit } from './useFit.ts'
 
@@ -45,24 +46,11 @@ export function NotePage({ note, page, total, lang, phaseCategory, dogEared, onT
         </p>
       </div>
       <footer className="note-foot">
-        <button className="note-dice" onClick={onRandom} aria-label={s.randomFlip}>
-          <Dice />
-        </button>
+        <Dice label={s.randomFlip} onRoll={onRandom} />
         <span className="note-num">
           {page} / {total}
         </span>
       </footer>
     </article>
-  )
-}
-
-function Dice() {
-  return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
-      <path d="M4.5 5.2c.1-.6.6-1 1.2-1.1l12.4-.4c.7 0 1.3.5 1.3 1.2l.3 12.6c0 .7-.5 1.2-1.2 1.3l-12.5.5c-.7 0-1.2-.5-1.3-1.2z" />
-      <circle cx="8.6" cy="8.6" r="1.1" fill="currentColor" />
-      <circle cx="12.2" cy="12" r="1.1" fill="currentColor" />
-      <circle cx="15.6" cy="15.4" r="1.1" fill="currentColor" />
-    </svg>
   )
 }
