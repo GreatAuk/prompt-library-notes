@@ -100,6 +100,14 @@ describe('notebook', () => {
     expect(open({ languages: [] }).lang()).toBe('en')
   })
 
+  it('keeps following the browser language until the reader picks one', () => {
+    const storage = memoryStorage()
+    const nb = open({ storage, languages: ['zh-CN'] })
+    nb.next()
+    nb.toggleDogEar()
+    expect(open({ storage, languages: ['en-US'] }).lang()).toBe('en')
+  })
+
   it('remembers the chosen language and keeps bookmark and dog-ears when switching', () => {
     const storage = memoryStorage()
     const nb = open({ storage, languages: ['zh-CN'] })

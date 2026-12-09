@@ -33,11 +33,12 @@ export function createNotebook({ snapshot, storage, languages, random = Math.ran
     dogEars: new Set(savedIds(storage.get(KEYS.dogEars)).filter((id) => pageOf.has(id))),
   }
 
+  /** Saves only what changed, so a language detected from the browser is not pinned until the reader picks one. */
   function update(next: Partial<NotebookState>) {
     state = { ...state, ...next }
-    storage.set(KEYS.bookmark, notes[state.index].id)
-    storage.set(KEYS.dogEars, JSON.stringify([...state.dogEars]))
-    storage.set(KEYS.lang, state.lang)
+    if (next.index !== undefined) storage.set(KEYS.bookmark, notes[state.index].id)
+    if (next.dogEars) storage.set(KEYS.dogEars, JSON.stringify([...state.dogEars]))
+    if (next.lang) storage.set(KEYS.lang, state.lang)
     listeners.forEach((l) => l())
   }
 
