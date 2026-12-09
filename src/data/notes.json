@@ -1,0 +1,3242 @@
+{
+  "labels": {
+    "zh": {
+      "phase": {
+        "discover": "发现",
+        "design": "设计",
+        "build": "构建",
+        "ship": "发布",
+        "operate": "运营"
+      },
+      "category": {
+        "Onboard": "入职",
+        "Understand": "理解",
+        "Plan": "计划",
+        "Prototype": "原型",
+        "Implement": "实现",
+        "Test": "测试",
+        "Refactor": "重构",
+        "Review": "审查",
+        "Steer": "引导",
+        "Git": "Git",
+        "Release": "发布",
+        "Debug": "调试",
+        "Incident": "事件",
+        "Data": "数据",
+        "Automate": "自动化"
+      }
+    },
+    "en": {
+      "phase": {
+        "discover": "Discover",
+        "design": "Design",
+        "build": "Build",
+        "ship": "Ship",
+        "operate": "Operate"
+      },
+      "category": {
+        "Onboard": "Onboard",
+        "Understand": "Understand",
+        "Plan": "Plan",
+        "Prototype": "Prototype",
+        "Implement": "Implement",
+        "Test": "Test",
+        "Refactor": "Refactor",
+        "Review": "Review",
+        "Steer": "Steer",
+        "Git": "Git",
+        "Release": "Release",
+        "Debug": "Debug",
+        "Incident": "Incident",
+        "Data": "Data",
+        "Automate": "Automate"
+      }
+    }
+  },
+  "notes": [
+    {
+      "id": "get-oriented-in-a",
+      "phase": "discover",
+      "category": "Onboard",
+      "starter": 1,
+      "text": {
+        "zh": {
+          "title": "快速熟悉新仓库",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "给我概述一下这个代码库：架构、关键目录，以及各部分之间如何关联"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "描述您想了解的内容，而不是要读哪些文件。Claude 会自行探索项目，并返回一份关于各部分如何组合在一起的摘要。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Get oriented in a new repository",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "give me an overview of this codebase: architecture, key directories, and how the pieces connect"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Describe what you want to know, not which files to read. Claude explores the project on its own and returns a summary of how it fits together."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "explain-unfamiliar-code",
+      "phase": "discover",
+      "category": "Understand",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "解释不熟悉的代码",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "解释 "
+            },
+            {
+              "kind": "slot",
+              "text": "src/scheduler/queue.ts"
+            },
+            {
+              "kind": "text",
+              "text": " 的作用以及数据如何在其中流动。将其写成"
+            },
+            {
+              "kind": "slot",
+              "text": "一个带图表的 HTML 页面，然后在我的浏览器中打开它"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "指明文件，并说明您希望答案采用的格式。可以把 HTML 页面换成图表、要点列表，或任何适合您学习方式的形式。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Explain unfamiliar code",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "explain what "
+            },
+            {
+              "kind": "slot",
+              "text": "src/scheduler/queue.ts"
+            },
+            {
+              "kind": "text",
+              "text": " does and how data flows through it. write it up as "
+            },
+            {
+              "kind": "slot",
+              "text": "an HTML page with a diagram, then open it in my browser"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Name the file and say what format you want the answer in. Swap the HTML page for a diagram, bullet points, or whatever fits how you learn."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "find-where-something-happens",
+      "phase": "discover",
+      "category": "Understand",
+      "starter": 2,
+      "text": {
+        "zh": {
+          "title": "找到某个行为发生的位置",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "我们在哪里"
+            },
+            {
+              "kind": "slot",
+              "text": "验证上传的文件类型"
+            },
+            {
+              "kind": "text",
+              "text": "？"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "按行为而不是按文件名搜索。即使您不知道文件叫什么或位于哪个目录，搜索也同样有效。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Find where something happens",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "where do we "
+            },
+            {
+              "kind": "slot",
+              "text": "validate uploaded file types"
+            },
+            {
+              "kind": "text",
+              "text": "?"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Search by behavior instead of by filename. The search works even when you don't know what the file is called or which directory it lives in."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "see-what-depends-on",
+      "phase": "discover",
+      "category": "Understand",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "删除前检查会破坏什么",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "如果我删除"
+            },
+            {
+              "kind": "slot",
+              "text": "retryWithBackoff 辅助函数"
+            },
+            {
+              "kind": "text",
+              "text": "，会破坏什么？"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "在删除任何内容之前先询问。调用方列表和下游影响会告诉您，这只是一行代码的清理，还是一项需要协调的更改。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Check what breaks before you delete",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "what would break if I deleted "
+            },
+            {
+              "kind": "slot",
+              "text": "the retryWithBackoff helper"
+            },
+            {
+              "kind": "text",
+              "text": "?"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Ask before you remove anything. The list of callers and downstream effects tells you whether you're looking at a one-line cleanup or a change you need to coordinate."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-how-code-evolved",
+      "phase": "discover",
+      "category": "Understand",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "追踪代码如何演变",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "查看 "
+            },
+            {
+              "kind": "slot",
+              "text": "internal/auth/session.go"
+            },
+            {
+              "kind": "text",
+              "text": " 的提交历史，总结它是如何演变的以及原因"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "当问题是“为什么”而不是“是什么”时，请指向提交历史。Claude 会读取您所用版本控制系统的日志和 blame 信息，并解释当前实现背后的决策。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Trace how code evolved",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "look through the commit history of "
+            },
+            {
+              "kind": "slot",
+              "text": "internal/auth/session.go"
+            },
+            {
+              "kind": "text",
+              "text": " and summarize how it evolved and why"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Point at commit history when the question is why, not what. Claude reads the log and blame for whatever version control you use and explains the decisions behind the current implementation."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scope-a-change-before",
+      "phase": "discover",
+      "category": "Understand",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "开始前确定更改的范围",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "要"
+            },
+            {
+              "kind": "slot",
+              "text": "在设置中添加深色模式开关"
+            },
+            {
+              "kind": "text",
+              "text": "，我需要修改哪些文件？"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "在将工作列入路线图之前先评估其规模。文件列表会告诉您，这只涉及一个组件，还是一项跨越多个部分的更改。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Scope a change before you start",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "which files would I need to touch to "
+            },
+            {
+              "kind": "slot",
+              "text": "add a dark mode toggle to settings"
+            },
+            {
+              "kind": "text",
+              "text": "?"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Size the work before you commit it to a roadmap. The file list tells you whether you're looking at one component or a cross-cutting change."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ask-the-codebase-a",
+      "phase": "discover",
+      "category": "Understand",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "向代码库提出产品问题",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "我是"
+            },
+            {
+              "kind": "slot",
+              "text": "PM"
+            },
+            {
+              "kind": "text",
+              "text": "。请带我了解当用户"
+            },
+            {
+              "kind": "slot",
+              "text": "点击导出为 PDF"
+            },
+            {
+              "kind": "text",
+              "text": "时会发生什么，从 UI 一直到最终结果"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "说明您的角色，以便答案处于合适的深度。Claude 会根据源代码解释产品实际做了什么，您无需亲自阅读代码。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Ask the codebase a product question",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "I am a "
+            },
+            {
+              "kind": "slot",
+              "text": "PM"
+            },
+            {
+              "kind": "text",
+              "text": ". walk me through what happens when a user "
+            },
+            {
+              "kind": "slot",
+              "text": "clicks Export to PDF"
+            },
+            {
+              "kind": "text",
+              "text": ", from the UI down to the result"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "State your role so the answer is pitched at the right level. Claude explains what the product actually does from the source code, without you needing to read it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "plan-a-multi-file",
+      "phase": "design",
+      "category": "Plan",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "在改动代码前规划多文件更改",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "规划如何重构"
+            },
+            {
+              "kind": "slot",
+              "text": "支付模块"
+            },
+            {
+              "kind": "text",
+              "text": "以"
+            },
+            {
+              "kind": "slot",
+              "text": "支持多种货币"
+            },
+            {
+              "kind": "text",
+              "text": "。列出需要修改的文件，但暂时不要编辑任何内容"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "加上“暂时不要编辑”可以将探索与更改分开，让您在任何代码变动之前先看到方案。要让每个提示词都默认先做计划，请按 "
+            },
+            {
+              "kind": "code",
+              "text": "Shift+Tab"
+            },
+            {
+              "kind": "text",
+              "text": " 进入计划模式。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Plan a multi-file change before touching code",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "plan how to refactor the "
+            },
+            {
+              "kind": "slot",
+              "text": "payment module"
+            },
+            {
+              "kind": "text",
+              "text": " to "
+            },
+            {
+              "kind": "slot",
+              "text": "support multiple currencies"
+            },
+            {
+              "kind": "text",
+              "text": ". list the files you would change, but don't edit anything yet"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Adding \"don't edit yet\" separates exploration from changes, so you see the approach before any code moves. To make plan-first the default on every prompt, press "
+            },
+            {
+              "kind": "code",
+              "text": "Shift+Tab"
+            },
+            {
+              "kind": "text",
+              "text": " for plan mode."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "draft-a-spec-by",
+      "phase": "design",
+      "category": "Plan",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "通过访谈起草规范",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "我想构建"
+            },
+            {
+              "kind": "slot",
+              "text": "按工作区划分的速率限制"
+            },
+            {
+              "kind": "text",
+              "text": "。就实现、UX、边界情况和权衡向我提问，直到所有内容都覆盖到，然后将规范写入 SPEC.md"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "请 Claude 采访您，而不是自己编写规范。Claude 会向您提出结构化问题，直到需求完整为止，然后将结果写入文件。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Draft a spec by interview",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "I want to build "
+            },
+            {
+              "kind": "slot",
+              "text": "per-workspace rate limits"
+            },
+            {
+              "kind": "text",
+              "text": ". interview me about implementation, UX, edge cases, and tradeoffs until we have covered everything, then write the spec to SPEC.md"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Ask to be interviewed instead of writing the spec yourself. Claude asks you structured questions until the requirements are complete, then writes the result to a file."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "turn-a-meeting-into",
+      "phase": "design",
+      "category": "Plan",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "将会议转化为工单",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "阅读 "
+            },
+            {
+              "kind": "slot",
+              "text": "@meeting-notes.md"
+            },
+            {
+              "kind": "text",
+              "text": " 并整理出行动项，然后在"
+            },
+            {
+              "kind": "slot",
+              "text": "我们的问题跟踪器"
+            },
+            {
+              "kind": "text",
+              "text": "中为每一项创建一个包含验收标准的工单"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "省去整理文字稿这一步。Claude 会从非结构化输入中提取行动项，并通过 MCP 直接写入您的跟踪器，因此您审查的是工单，而不是文字稿。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Turn a meeting into tickets",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "read "
+            },
+            {
+              "kind": "slot",
+              "text": "@meeting-notes.md"
+            },
+            {
+              "kind": "text",
+              "text": " and write up the action items, then create a ticket in "
+            },
+            {
+              "kind": "slot",
+              "text": "our issue tracker"
+            },
+            {
+              "kind": "text",
+              "text": " for each one, with acceptance criteria"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Skip the transcription step. Claude pulls action items from the unstructured input and writes them straight into your tracker via MCP, so you review the tickets, not the transcript."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "map-edge-cases-before",
+      "phase": "design",
+      "category": "Plan",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "构建前梳理边界情况",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "列出设计中需要覆盖的"
+            },
+            {
+              "kind": "slot",
+              "text": "文件上传流程"
+            },
+            {
+              "kind": "text",
+              "text": "的错误状态、空状态和边界情况"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "询问缺少什么，而不是已有什么。Claude 会列出只考虑理想路径的设计往往会遗漏的错误状态、空状态和边界情况。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Map edge cases before building",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "list the error states, empty states, and edge cases for "
+            },
+            {
+              "kind": "slot",
+              "text": "the file upload flow"
+            },
+            {
+              "kind": "text",
+              "text": " that the design needs to cover"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Ask for what's missing, not what's there. Claude lists the error states, empty states, and edge cases a happy-path design tends to skip."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "turn-a-mockup-into",
+      "phase": "design",
+      "category": "Prototype",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "将设计稿转化为可运行的原型",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "这是一份设计稿。构建一个可以点击操作的可运行原型，与其中展示的布局和状态保持一致"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "可点击的原型能回答静态设计稿无法回答的问题。把可运行的代码交给工程团队，而不是在文档中解释交互。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Turn a mockup into a working prototype",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "here is a mockup. build a working prototype I can click through, matching the layout and states shown"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "A clickable prototype answers questions a static mockup can't. Hand the working code to engineering instead of explaining the interactions in a doc."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "implement-from-a-screenshot",
+      "phase": "design",
+      "category": "Prototype",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "根据截图实现并自行检查",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "实现这个设计，然后对结果截图，与原图进行比较，并修复所有差异"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "这为 Claude 提供了一个验证循环：它会渲染结果、与原始图像比较并反复迭代，无需您逐一指出差距。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Implement from a screenshot and self-check",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "implement this design, then take a screenshot of the result, compare it to the original, and fix any differences"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "This gives Claude a verification loop: it renders, compares against the source image, and iterates without you pointing out each gap."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "follow-an-existing-pattern",
+      "phase": "build",
+      "category": "Implement",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "遵循现有模式",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "查看 "
+            },
+            {
+              "kind": "slot",
+              "text": "现有的 webhook 处理程序"
+            },
+            {
+              "kind": "text",
+              "text": " 的实现方式以理解其模式，然后用相同的方式构建 "
+            },
+            {
+              "kind": "slot",
+              "text": "支付 webhook 处理程序"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "指向您已经认可的代码。没有参考时，Claude 会默认采用通用的最佳实践；有了参考，它会匹配您的代码库实际使用的约定。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Follow an existing pattern",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "look at how "
+            },
+            {
+              "kind": "slot",
+              "text": "the existing webhook handler"
+            },
+            {
+              "kind": "text",
+              "text": " is implemented to understand the pattern, then build "
+            },
+            {
+              "kind": "slot",
+              "text": "a payments webhook handler"
+            },
+            {
+              "kind": "text",
+              "text": " the same way"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Point at code you already like. Without a reference, Claude defaults to general best practices. With one, it matches the conventions your codebase actually uses."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "generate-docs-for-code",
+      "phase": "build",
+      "category": "Implement",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "为缺少文档的代码生成文档",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "找出没有 "
+            },
+            {
+              "kind": "slot",
+              "text": "JSDoc"
+            },
+            {
+              "kind": "text",
+              "text": " 注释的"
+            },
+            {
+              "kind": "slot",
+              "text": "src/auth/ 中的公共函数"
+            },
+            {
+              "kind": "text",
+              "text": "并添加注释，与文件中已有的风格保持一致"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "指明范围和格式。Claude 会找出缺失的内容，并匹配文件中已有的注释风格，让新文档与其余部分保持一致。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Generate docs for undocumented code",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "find "
+            },
+            {
+              "kind": "slot",
+              "text": "the public functions in src/auth/"
+            },
+            {
+              "kind": "text",
+              "text": " without "
+            },
+            {
+              "kind": "slot",
+              "text": "JSDoc"
+            },
+            {
+              "kind": "text",
+              "text": " comments and add them, matching the style already used in the file"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Name the scope and the format. Claude finds what's missing and matches the comment style already in the file, so the new docs read like the rest."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-a-small-well",
+      "phase": "build",
+      "category": "Implement",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "添加一个小而明确的功能",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "添加一个 "
+            },
+            {
+              "kind": "slot",
+              "text": "/health"
+            },
+            {
+              "kind": "text",
+              "text": " 端点，返回"
+            },
+            {
+              "kind": "slot",
+              "text": "应用版本和运行时长"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "说明输入和输出，而不是如何构建。Claude 会找到类似代码所在的位置，并在旁边添加您的代码。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Add a small, well-defined feature",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "add a "
+            },
+            {
+              "kind": "slot",
+              "text": "/health"
+            },
+            {
+              "kind": "text",
+              "text": " endpoint that returns "
+            },
+            {
+              "kind": "slot",
+              "text": "the app version and uptime"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "State the inputs and outputs, not how to build it. Claude finds where similar code lives and adds yours alongside it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "build-a-small-internal",
+      "phase": "build",
+      "category": "Implement",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "从零构建一个小型内部工具",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "使用 HTML、CSS 和原生 JavaScript 创建一个"
+            },
+            {
+              "kind": "slot",
+              "text": "包含三列的拖放式看板"
+            },
+            {
+              "kind": "text",
+              "text": "，然后在我的浏览器中打开它"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "您不需要项目、框架或构建步骤。描述工具并请 Claude 打开它，即可立即看到它运行。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Build a small internal tool from scratch",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "create a "
+            },
+            {
+              "kind": "slot",
+              "text": "drag-and-drop Kanban board with three columns"
+            },
+            {
+              "kind": "text",
+              "text": " using HTML, CSS, and vanilla JavaScript, then open it in my browser"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "You don't need a project, a framework, or a build step. Describe the tool and ask Claude to open it so you see it working immediately."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "work-an-issue-end",
+      "phase": "build",
+      "category": "Implement",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "端到端处理一个 issue",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "阅读 issue #"
+            },
+            {
+              "kind": "slot",
+              "text": "312"
+            },
+            {
+              "kind": "text",
+              "text": "，实现修复，并运行测试"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "给出 issue 编号，而不是摘要。Claude 会自行读取完整工单，因此您可能忘记提及的需求也会被考虑在内，并且它会在汇报前验证更改。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Work an issue end to end",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "read issue #"
+            },
+            {
+              "kind": "slot",
+              "text": "312"
+            },
+            {
+              "kind": "text",
+              "text": ", implement the fix, and run the tests"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Give the issue number, not a summary. Claude reads the full ticket itself, so requirements you'd forget to mention come through, and it validates the change before reporting back."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "find-and-update-copy",
+      "phase": "build",
+      "category": "Implement",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "在代码库中查找并更新文案",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "找到所有提到“"
+            },
+            {
+              "kind": "slot",
+              "text": "免费注册"
+            },
+            {
+              "kind": "text",
+              "text": "”或类似说法的地方，逐一展示其上下文，然后将它们全部更新为“"
+            },
+            {
+              "kind": "slot",
+              "text": "开始免费试用"
+            },
+            {
+              "kind": "text",
+              "text": "”。不要改动测试和 changelog"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "要求查找变体，并说明要跳过的内容。Claude 会找出字面搜索会遗漏的措辞，同时不改动测试夹具和历史记录，因此您只需审查用户实际看到的文案。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Find and update copy across the codebase",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "find every place we say \""
+            },
+            {
+              "kind": "slot",
+              "text": "Sign up free"
+            },
+            {
+              "kind": "text",
+              "text": "\" or a close variant, show me each one in context, then update them all to \""
+            },
+            {
+              "kind": "slot",
+              "text": "Start free trial"
+            },
+            {
+              "kind": "text",
+              "text": "\". leave tests and the changelog alone"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Ask for variants and say what to skip. Claude finds phrasings a literal search would miss and leaves test fixtures and history untouched, so you review only the copy users actually see."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "draft-from-past-examples",
+      "phase": "build",
+      "category": "Implement",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "根据以往示例起草文档",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "阅读 "
+            },
+            {
+              "kind": "slot",
+              "text": "legal/pia/"
+            },
+            {
+              "kind": "text",
+              "text": " 中的"
+            },
+            {
+              "kind": "slot",
+              "text": "隐私影响评估"
+            },
+            {
+              "kind": "text",
+              "text": "以学习其结构和语气，然后为"
+            },
+            {
+              "kind": "slot",
+              "text": "新的分析集成"
+            },
+            {
+              "kind": "text",
+              "text": "起草一份新的"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "指向存放已完成工作的文件夹，而不是描述您的风格。Claude 会从您已经发布的内容中学习结构和语气，因此初稿读起来就像出自您之手。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Draft a document from past examples",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "read the "
+            },
+            {
+              "kind": "slot",
+              "text": "privacy impact assessments"
+            },
+            {
+              "kind": "text",
+              "text": " in "
+            },
+            {
+              "kind": "slot",
+              "text": "legal/pia/"
+            },
+            {
+              "kind": "text",
+              "text": " to learn the structure and voice, then draft a new one for "
+            },
+            {
+              "kind": "slot",
+              "text": "the new analytics integration"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Point at a folder of finished work instead of describing your style. Claude learns the structure and voice from what you've already shipped, so the first draft reads like one of yours."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "write-tests-run-them",
+      "phase": "build",
+      "category": "Test",
+      "starter": 4,
+      "text": {
+        "zh": {
+          "title": "编写测试、运行测试、修复失败",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "为 "
+            },
+            {
+              "kind": "slot",
+              "text": "app/parsers/feed.py"
+            },
+            {
+              "kind": "text",
+              "text": " 编写测试，运行它们，并修复所有失败"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "同时要求编写、运行和修复，让 Claude 持续迭代，无需停下来等待指示。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Write tests, run them, fix failures",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "write tests for "
+            },
+            {
+              "kind": "slot",
+              "text": "app/parsers/feed.py"
+            },
+            {
+              "kind": "text",
+              "text": ", run them, and fix any failures"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Ask for write, run, and fix together so Claude iterates without stopping for instructions."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "drive-implementation-from-tests",
+      "phase": "build",
+      "category": "Test",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "用测试驱动实现",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "先为"
+            },
+            {
+              "kind": "slot",
+              "text": "密码重置流程"
+            },
+            {
+              "kind": "text",
+              "text": "编写测试，然后实现它，直到测试通过"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "测试驱动开发：由测试来定义工作何时完成，Claude 会不断迭代实现，直到测试通过。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Drive implementation from tests",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "write tests for "
+            },
+            {
+              "kind": "slot",
+              "text": "the password reset flow"
+            },
+            {
+              "kind": "text",
+              "text": " first, then implement it until they pass"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Test-driven development: the tests define when the work is complete, and Claude iterates on the implementation until they pass."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fill-gaps-from-a",
+      "phase": "build",
+      "category": "Test",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "根据覆盖率报告填补空白",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "阅读 "
+            },
+            {
+              "kind": "slot",
+              "text": "coverage/coverage-summary.json"
+            },
+            {
+              "kind": "text",
+              "text": "，为覆盖率最低的文件添加测试，直到每个文件都超过 "
+            },
+            {
+              "kind": "slot",
+              "text": "80"
+            },
+            {
+              "kind": "text",
+              "text": "%"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "指向覆盖率报告，而不是猜测哪些部分未被测试。Claude 会读取实际数据，并为最需要测试的文件编写测试。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Fill gaps from a coverage report",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "read "
+            },
+            {
+              "kind": "slot",
+              "text": "coverage/coverage-summary.json"
+            },
+            {
+              "kind": "text",
+              "text": " and add tests for the lowest-covered files until each is above "
+            },
+            {
+              "kind": "slot",
+              "text": "80"
+            },
+            {
+              "kind": "text",
+              "text": "%"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Point at the coverage report instead of guessing what's untested. Claude reads the actual numbers and writes tests for the files that need them most."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "migrate-a-pattern-across",
+      "phase": "build",
+      "category": "Refactor",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "在整个代码库中迁移模式",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "将所有内容从"
+            },
+            {
+              "kind": "slot",
+              "text": "旧的日志 API"
+            },
+            {
+              "kind": "text",
+              "text": "迁移到"
+            },
+            {
+              "kind": "slot",
+              "text": "结构化日志记录器"
+            },
+            {
+              "kind": "text",
+              "text": "：先找出每一处需要修改的地方，然后进行修改"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "描述旧模式和新模式。要求 Claude 先找出每一处需要修改的地方，这样调用位置会列在回复中，方便您检查是否有遗漏。对于涉及大量文件的迁移，请运行 "
+            },
+            {
+              "kind": "code",
+              "text": "/batch"
+            },
+            {
+              "kind": "text",
+              "text": "。Claude 会将工作拆分为多个单元供您批准，然后由后台子代理进行更改。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Migrate a pattern across the codebase",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "migrate everything from "
+            },
+            {
+              "kind": "slot",
+              "text": "the old logging API"
+            },
+            {
+              "kind": "text",
+              "text": " to "
+            },
+            {
+              "kind": "slot",
+              "text": "the structured logger"
+            },
+            {
+              "kind": "text",
+              "text": ": identify every place that needs to change, then make the changes"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Describe the old pattern and the new one. Asking Claude to identify every place first means the call sites are listed in the response, so you can check none were missed. For a migration across many files, run "
+            },
+            {
+              "kind": "code",
+              "text": "/batch"
+            },
+            {
+              "kind": "text",
+              "text": ". Claude splits the work into units for you to approve, then background subagents make the changes."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "port-code-between-languages",
+      "phase": "build",
+      "category": "Refactor",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "将代码移植到另一种语言",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "将"
+            },
+            {
+              "kind": "slot",
+              "text": "这个 Python 模块"
+            },
+            {
+              "kind": "text",
+              "text": "移植到 "
+            },
+            {
+              "kind": "slot",
+              "text": "Rust"
+            },
+            {
+              "kind": "text",
+              "text": "，保持相同的"
+            },
+            {
+              "kind": "slot",
+              "text": "公共 API 和测试行为"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "说明需要保留的内容，而不仅仅是目标语言。指明必须保持不变的 API 或行为，相当于给 Claude 一份契约，用来检验移植结果。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Port code to another language",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "port "
+            },
+            {
+              "kind": "slot",
+              "text": "this Python module"
+            },
+            {
+              "kind": "text",
+              "text": " to "
+            },
+            {
+              "kind": "slot",
+              "text": "Rust"
+            },
+            {
+              "kind": "text",
+              "text": ", keeping the same "
+            },
+            {
+              "kind": "slot",
+              "text": "public API and test behavior"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Say what to preserve, not just the target language. Naming the API or behavior that must stay the same gives Claude a contract to check the port against."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "optimize-against-a-measurable",
+      "phase": "build",
+      "category": "Refactor",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "针对可量化目标进行优化",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "优化"
+            },
+            {
+              "kind": "slot",
+              "text": "搜索查询"
+            },
+            {
+              "kind": "text",
+              "text": "，将"
+            },
+            {
+              "kind": "slot",
+              "text": "p95 延迟"
+            },
+            {
+              "kind": "text",
+              "text": "从 "
+            },
+            {
+              "kind": "slot",
+              "text": "2s"
+            },
+            {
+              "kind": "text",
+              "text": " 降低到 "
+            },
+            {
+              "kind": "slot",
+              "text": "500ms"
+            },
+            {
+              "kind": "text",
+              "text": " 以下"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "说明指标和目标，能为 Claude 提供明确的完成标准。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Optimize against a measurable target",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "optimize "
+            },
+            {
+              "kind": "slot",
+              "text": "the search query"
+            },
+            {
+              "kind": "text",
+              "text": " to bring "
+            },
+            {
+              "kind": "slot",
+              "text": "p95 latency"
+            },
+            {
+              "kind": "text",
+              "text": " from "
+            },
+            {
+              "kind": "slot",
+              "text": "2s"
+            },
+            {
+              "kind": "text",
+              "text": " down to under "
+            },
+            {
+              "kind": "slot",
+              "text": "500ms"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Stating the metric and target gives Claude a clear definition of done."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fix-a-precise-visual",
+      "phase": "build",
+      "category": "Refactor",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "修复精确的视觉问题",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "在"
+            },
+            {
+              "kind": "slot",
+              "text": "移动端"
+            },
+            {
+              "kind": "text",
+              "text": "上，"
+            },
+            {
+              "kind": "slot",
+              "text": "登录按钮"
+            },
+            {
+              "kind": "text",
+              "text": "超出"
+            },
+            {
+              "kind": "slot",
+              "text": "卡片边框"
+            },
+            {
+              "kind": "text",
+              "text": " "
+            },
+            {
+              "kind": "slot",
+              "text": "20px"
+            },
+            {
+              "kind": "text",
+              "text": "。请修复。"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "精确的视觉反馈才能换来精确的修复。请说明具体的元素、尺寸和视口。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Fix a precise visual bug",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "the "
+            },
+            {
+              "kind": "slot",
+              "text": "login button"
+            },
+            {
+              "kind": "text",
+              "text": " extends "
+            },
+            {
+              "kind": "slot",
+              "text": "20px"
+            },
+            {
+              "kind": "text",
+              "text": " beyond the "
+            },
+            {
+              "kind": "slot",
+              "text": "card border"
+            },
+            {
+              "kind": "text",
+              "text": " on "
+            },
+            {
+              "kind": "slot",
+              "text": "mobile"
+            },
+            {
+              "kind": "text",
+              "text": ". fix it."
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Precise visual feedback gets a precise fix. State the exact element, measurement, and viewport."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "review-your-changes-before",
+      "phase": "build",
+      "category": "Review",
+      "starter": 5,
+      "text": {
+        "zh": {
+          "title": "提交前审查您的更改",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "审查我尚未提交的更改，在我提交前标出任何看起来有风险的地方"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "趁问题修复成本还低时发现它们。Claude 会完整读取更改过的文件，而不仅仅是 diff 行，因此能发现快速自查时容易遗漏的问题。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Review your changes before you commit",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "review my uncommitted changes and flag anything that looks risky before I commit"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Catch problems while they take less work to fix. Claude reads the changed files in full, not just the diff lines, so it spots issues a quick self-review misses."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "review-a-pull-request",
+      "phase": "build",
+      "category": "Review",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "审查 Pull Request",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "审查 PR #"
+            },
+            {
+              "kind": "slot",
+              "text": "247"
+            },
+            {
+              "kind": "text",
+              "text": "，总结更改内容，然后列出任何疑虑"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Claude 审查时会结合整个代码库的上下文，而不仅仅是 diff。它会读取更改的代码及其调用的内容，因此能发现只看 diff 的审查会遗漏的问题。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Review a pull request",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "review PR #"
+            },
+            {
+              "kind": "slot",
+              "text": "247"
+            },
+            {
+              "kind": "text",
+              "text": " and summarize what changed, then list any concerns"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Claude reviews with the whole codebase in context, not just the diff. It reads the changed code and what it calls, so it catches problems a diff-only review would miss."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "review-infrastructure-changes-before",
+      "phase": "build",
+      "category": "Review",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "应用前审查基础设施更改",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "这是我的 Terraform plan 输出。它会做什么？其中有没有会导致问题的内容？"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "plan 输出内容密集，难以快速浏览。将其粘贴进来，即可在应用之前获得一份通俗易懂的摘要，了解实际将发生哪些更改。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Review infrastructure changes before applying",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "here is my Terraform plan output. what is this going to do, and is anything here going to cause problems?"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Plan output is dense and hard to scan. Pasting it gets you a plain-language summary of what's actually going to change before you apply it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "run-a-security-review",
+      "phase": "build",
+      "category": "Review",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "使用子代理运行安全审查",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "使用子代理审查 "
+            },
+            {
+              "kind": "slot",
+              "text": "src/api/"
+            },
+            {
+              "kind": "text",
+              "text": " 中的安全问题，并报告其发现"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "子代理会在自己的上下文窗口中运行审计并汇报摘要，因此冗长的安全审查不会占满您的主会话。内置的通用子代理无需额外设置即可处理此任务。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Run a security review with a subagent",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "use a subagent to review "
+            },
+            {
+              "kind": "slot",
+              "text": "src/api/"
+            },
+            {
+              "kind": "text",
+              "text": " for security issues and report what it finds"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "A subagent runs the audit in its own context window and reports back a summary, so a long security review doesn't fill up your main session. The built-in general-purpose subagent handles this without extra setup."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "review-content-before-sending",
+      "phase": "build",
+      "category": "Review",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "在正式审查前发现问题",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "审查 "
+            },
+            {
+              "kind": "slot",
+              "text": "launch-post.md"
+            },
+            {
+              "kind": "text",
+              "text": " 中的"
+            },
+            {
+              "kind": "slot",
+              "text": "无依据的说法、缺失的出处标注以及品牌规范问题"
+            },
+            {
+              "kind": "text",
+              "text": "，并列出在提交给"
+            },
+            {
+              "kind": "slot",
+              "text": "法务"
+            },
+            {
+              "kind": "text",
+              "text": "之前需要修复的内容"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "在他人投入时间之前先过一遍。指明您希望检查的关注点，让审查更有针对性，然后修复发现的问题，再发送一份更完善的草稿。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Catch issues before formal review",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "review "
+            },
+            {
+              "kind": "slot",
+              "text": "launch-post.md"
+            },
+            {
+              "kind": "text",
+              "text": " for "
+            },
+            {
+              "kind": "slot",
+              "text": "unsupported claims, missing attributions, and brand-guideline issues"
+            },
+            {
+              "kind": "text",
+              "text": " and list anything I should fix before it goes to "
+            },
+            {
+              "kind": "slot",
+              "text": "legal"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Get a first pass before a human spends time on it. Name the concerns you want checked so the review is focused, then fix what it finds and send a cleaner draft."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "course-correct-a-wrong",
+      "phase": "build",
+      "category": "Steer",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "纠正错误的方向",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "这不对："
+            },
+            {
+              "kind": "slot",
+              "text": "函数签名需要保持向后兼容"
+            },
+            {
+              "kind": "text",
+              "text": "。换一种方法试试"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "指出 Claude 遗漏的约束，而不只是说它错了。具体的原因能给 Claude 一个在重试时需要满足的明确约束，而不是再次猜测。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Course-correct a wrong approach",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "that is not right: "
+            },
+            {
+              "kind": "slot",
+              "text": "the function signature needs to stay backward-compatible"
+            },
+            {
+              "kind": "text",
+              "text": ". try a different approach"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Name the constraint Claude missed, not just that it's wrong. A specific reason gives Claude a concrete constraint to satisfy on the retry, instead of guessing again."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "narrow-the-scope-of",
+      "phase": "build",
+      "category": "Steer",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "缩小更改的范围",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "改动太多了。只保留对"
+            },
+            {
+              "kind": "slot",
+              "text": "src/forms/ 中的验证逻辑"
+            },
+            {
+              "kind": "text",
+              "text": "的更改，撤销其他编辑"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "当方向正确但更改过于宽泛时，请 Claude 保留其中一部分，而不是全部回退。明确的边界能避免一个小修复演变成一次重构。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Narrow the scope of a change",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "that is too much. keep only the changes to "
+            },
+            {
+              "kind": "slot",
+              "text": "the validation logic in src/forms/"
+            },
+            {
+              "kind": "text",
+              "text": " and undo your other edits"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "When the direction is right but the change went too broad, ask Claude to keep part of it rather than rewinding everything. A stated boundary keeps a small fix from becoming a refactor."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "turn-a-correction-into",
+      "phase": "build",
+      "category": "Steer",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "将纠正转化为规则",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "反复出现"
+            },
+            {
+              "kind": "slot",
+              "text": "在本项目使用具名导出的情况下使用默认导出"
+            },
+            {
+              "kind": "text",
+              "text": "的问题。请在 CLAUDE.md 中添加一条规则，避免再次发生"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "在聊天中的纠正不会与团队共享。而项目 CLAUDE.md 中的规则在您提交后即可共享，Claude 会在每个会话开始时读取它。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Turn a correction into a rule",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "you keep "
+            },
+            {
+              "kind": "slot",
+              "text": "using default exports when this project uses named exports"
+            },
+            {
+              "kind": "text",
+              "text": ". add a rule to CLAUDE.md so this stops happening"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "A correction in chat isn't shared with your team. A rule in the project's CLAUDE.md is shared once you commit it, and Claude reads it at the start of every session."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "resolve-merge-conflicts",
+      "phase": "ship",
+      "category": "Git",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "解决合并冲突",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "解决此分支中的合并冲突，并说明从每一方各保留了哪些内容"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "说明您想要的最终状态，而不是要保留哪些标记。要求说明理由，能让合并结果可审查，而不是一个黑盒。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Resolve merge conflicts",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "resolve the merge conflicts in this branch and explain what you kept from each side"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Say what state you want, not which markers to keep. Asking for the reasoning makes the merge reviewable instead of a black box."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "commit-with-a-generated",
+      "phase": "ship",
+      "category": "Git",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "使用生成的提交信息进行提交",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "提交这些更改，并附上一条总结我所做工作的提交信息"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "让 Claude 根据 diff 生成提交信息。它会匹配您仓库现有的提交风格。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Commit with a generated message",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "commit these changes with a message that summarizes what I did"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Let Claude derive the message from the diff. It matches your repository's existing commit style."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "open-a-pull-request",
+      "phase": "ship",
+      "category": "Git",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "根据工单创建 Pull Request",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "在"
+            },
+            {
+              "kind": "slot",
+              "text": "我们的问题跟踪器"
+            },
+            {
+              "kind": "text",
+              "text": "中找到关于"
+            },
+            {
+              "kind": "slot",
+              "text": "登录超时"
+            },
+            {
+              "kind": "text",
+              "text": "的工单，并创建一个实现它的 PR"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "省去在跟踪器、编辑器和 GitHub 之间来回切换。一个提示词即可读取需求、完成更改并创建 PR。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Open a pull request from a ticket",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "find the ticket about "
+            },
+            {
+              "kind": "slot",
+              "text": "the login timeout"
+            },
+            {
+              "kind": "text",
+              "text": " in "
+            },
+            {
+              "kind": "slot",
+              "text": "our issue tracker"
+            },
+            {
+              "kind": "text",
+              "text": " and open a PR that implements it"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Skip the context switch between tracker, editor, and GitHub. One prompt reads the spec, makes the change, and opens the PR."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "draft-release-notes-from",
+      "phase": "ship",
+      "category": "Release",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "根据 git 历史起草发布说明",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "比较 "
+            },
+            {
+              "kind": "slot",
+              "text": "v2.3.0"
+            },
+            {
+              "kind": "text",
+              "text": " 和 "
+            },
+            {
+              "kind": "slot",
+              "text": "v2.4.0"
+            },
+            {
+              "kind": "text",
+              "text": "，按功能、修复和破坏性变更分组起草发布说明"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "给出两个参考点以及您想要的结构。Claude 会读取两者之间的提交日志，并起草一份可供您编辑的更新日志。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Draft release notes from git history",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "compare "
+            },
+            {
+              "kind": "slot",
+              "text": "v2.3.0"
+            },
+            {
+              "kind": "text",
+              "text": " to "
+            },
+            {
+              "kind": "slot",
+              "text": "v2.4.0"
+            },
+            {
+              "kind": "text",
+              "text": " and draft release notes grouped by feature, fix, and breaking change"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Give two reference points and the structure you want. Claude reads the commit log between them and drafts a changelog you can edit."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "write-a-ci-workflow",
+      "phase": "ship",
+      "category": "Release",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "编写 CI 工作流",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "编写一个 GitHub Actions 工作流，在每次推送到 "
+            },
+            {
+              "kind": "slot",
+              "text": "main"
+            },
+            {
+              "kind": "text",
+              "text": " 时"
+            },
+            {
+              "kind": "slot",
+              "text": "运行测试并部署到预发布环境"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "描述它应在何时运行以及应做什么；系统会为您生成 YAML，并与项目的构建和测试命令相匹配。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Write a CI workflow",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "write a GitHub Actions workflow that "
+            },
+            {
+              "kind": "slot",
+              "text": "runs the tests and deploys to staging"
+            },
+            {
+              "kind": "text",
+              "text": " on every push to "
+            },
+            {
+              "kind": "slot",
+              "text": "main"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Describe when it should run and what it should do; the YAML is generated for you, matched to your project's build and test commands."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "find-and-fix-a",
+      "phase": "operate",
+      "category": "Debug",
+      "starter": 3,
+      "text": {
+        "zh": {
+          "title": "找到并修复失败的测试",
+          "prompt": [
+            {
+              "kind": "slot",
+              "text": "UserAuth"
+            },
+            {
+              "kind": "text",
+              "text": " 测试失败了，找出原因并修复"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "描述症状即可；您无需知道是哪个文件出了问题。Claude 会运行测试查看失败情况，追踪到源代码中，并进行修复。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Find and fix a failing test",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "the "
+            },
+            {
+              "kind": "slot",
+              "text": "UserAuth"
+            },
+            {
+              "kind": "text",
+              "text": " test is failing, find out why and fix it"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Describe the symptom; you don't need to know which file is broken. Claude runs the test to see the failure, traces it into source, and fixes it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "investigate-a-reported-error",
+      "phase": "operate",
+      "category": "Debug",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "调查报告的错误",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "用户在 "
+            },
+            {
+              "kind": "slot",
+              "text": "/api/settings"
+            },
+            {
+              "kind": "text",
+              "text": " 上遇到了"
+            },
+            {
+              "kind": "slot",
+              "text": "500 错误"
+            },
+            {
+              "kind": "text",
+              "text": "。请调查并告诉我发生了什么"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "描述症状和位置；Claude 会读取相关代码路径并追踪可能的原因。如果您有堆栈跟踪或日志，请一并粘贴。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Investigate a reported error",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "users are seeing "
+            },
+            {
+              "kind": "slot",
+              "text": "500 errors"
+            },
+            {
+              "kind": "text",
+              "text": " on "
+            },
+            {
+              "kind": "slot",
+              "text": "/api/settings"
+            },
+            {
+              "kind": "text",
+              "text": ". investigate and tell me what is going on"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Describe the symptom and location; Claude reads the relevant code path and traces likely causes. Paste stack traces or logs if you have them."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fix-a-build-error",
+      "phase": "operate",
+      "category": "Debug",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "从根源修复构建错误",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "这是一个构建错误。修复根本原因并验证构建成功"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "要求修复根本原因并进行验证，可以避免只是压制错误而未真正修复的表面补丁。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Fix a build error at the root",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "here is a build error. fix the root cause and verify the build succeeds"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Asking for root cause and verification prevents surface-level patches that suppress the error without fixing it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "investigate-a-production-incident",
+      "phase": "operate",
+      "category": "Incident",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "调查生产事件",
+          "prompt": [
+            {
+              "kind": "slot",
+              "text": "结账端点从一小时前开始返回 500"
+            },
+            {
+              "kind": "text",
+              "text": "。检查日志、最近的部署和配置更改，然后告诉我最可能的原因"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "列出需要关联分析的证据来源，而不是要采取的步骤。Claude 会综合读取日志、git 历史和配置，以缩小原因范围。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Investigate a production incident",
+          "prompt": [
+            {
+              "kind": "slot",
+              "text": "the checkout endpoint started returning 500s an hour ago"
+            },
+            {
+              "kind": "text",
+              "text": ". check the logs, recent deploys, and config changes, then tell me the most likely cause"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "List the evidence sources to correlate, not the steps to take. Claude reads logs, git history, and config together to narrow the cause."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "diagnose-from-a-console",
+      "phase": "operate",
+      "category": "Incident",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "根据控制台截图进行诊断",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "这是"
+            },
+            {
+              "kind": "slot",
+              "text": "我们的 Kubernetes 仪表板"
+            },
+            {
+              "kind": "text",
+              "text": "的截图。请带我分析"
+            },
+            {
+              "kind": "slot",
+              "text": "这个 pod"
+            },
+            {
+              "kind": "text",
+              "text": "为什么失败，并给出修复它的确切命令"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "云控制台会向您展示问题，但不会给出修复命令。Claude 会读取截图，并将仪表板内容转换为需要运行的 kubectl、gcloud 或 aws 命令。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Diagnose from a console screenshot",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "here is a screenshot of "
+            },
+            {
+              "kind": "slot",
+              "text": "our Kubernetes dashboard"
+            },
+            {
+              "kind": "text",
+              "text": ". walk me through why "
+            },
+            {
+              "kind": "slot",
+              "text": "this pod"
+            },
+            {
+              "kind": "text",
+              "text": " is failing and give me the exact commands to fix it"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Cloud consoles show you the problem but not the commands to fix it. Claude reads the screenshot and translates the dashboard into the kubectl, gcloud, or aws commands to run."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "query-logs-in-plain",
+      "phase": "operate",
+      "category": "Incident",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "用自然语言查询日志",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "显示"
+            },
+            {
+              "kind": "slot",
+              "text": "认证服务"
+            },
+            {
+              "kind": "text",
+              "text": "在"
+            },
+            {
+              "kind": "slot",
+              "text": "过去 24 小时"
+            },
+            {
+              "kind": "text",
+              "text": "内的所有"
+            },
+            {
+              "kind": "slot",
+              "text": "登录失败"
+            },
+            {
+              "kind": "text",
+              "text": "。编写查询、运行它，并告诉我哪些地方值得注意"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "直接提出问题，而不是编写 SQL。Claude 会构建查询、在您连接的日志上运行，并同时展示查询语句和结果，方便您核对实际运行的内容。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Query logs in plain English",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "show me all "
+            },
+            {
+              "kind": "slot",
+              "text": "failed logins"
+            },
+            {
+              "kind": "text",
+              "text": " for "
+            },
+            {
+              "kind": "slot",
+              "text": "the auth service"
+            },
+            {
+              "kind": "text",
+              "text": " over "
+            },
+            {
+              "kind": "slot",
+              "text": "the past 24 hours"
+            },
+            {
+              "kind": "text",
+              "text": ". write the query, run it, and tell me what stands out"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Ask the question instead of writing the SQL. Claude builds the query, runs it against your connected logs, and shows both the query and the result so you can check what ran."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "analyze-a-data-file",
+      "phase": "operate",
+      "category": "Data",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "分析数据文件",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "读取 "
+            },
+            {
+              "kind": "slot",
+              "text": "@reports/q1-signups.csv"
+            },
+            {
+              "kind": "text",
+              "text": "，总结关键规律，并将结果写入"
+            },
+            {
+              "kind": "slot",
+              "text": "一个带图表的 HTML 页面，然后在我的浏览器中打开它"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "一次性的问题不需要一次性的脚本。指向项目文件夹中的文件，Claude 会直接读取它、找出规律，并将输出写到您指定的位置。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Analyze a data file",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "read "
+            },
+            {
+              "kind": "slot",
+              "text": "@reports/q1-signups.csv"
+            },
+            {
+              "kind": "text",
+              "text": ", summarize the key patterns, and write the results to "
+            },
+            {
+              "kind": "slot",
+              "text": "an HTML page with charts, then open it in my browser"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "A one-off question doesn't need a one-off script. Point at a file in your project folder and Claude reads it directly, finds the patterns, and writes the output where you ask."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "generate-variations-from-performance",
+      "phase": "operate",
+      "category": "Data",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "根据效果数据生成变体",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "读取 "
+            },
+            {
+              "kind": "slot",
+              "text": "@ads-performance.csv"
+            },
+            {
+              "kind": "text",
+              "text": "，找出表现不佳的"
+            },
+            {
+              "kind": "slot",
+              "text": "标题"
+            },
+            {
+              "kind": "text",
+              "text": "，并生成 "
+            },
+            {
+              "kind": "slot",
+              "text": "20"
+            },
+            {
+              "kind": "text",
+              "text": " 个不超过 "
+            },
+            {
+              "kind": "slot",
+              "text": "90"
+            },
+            {
+              "kind": "text",
+              "text": " 个字符的新变体"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "在一开始就说明约束，让生成内容不超出限制。Claude 会读取指标，挑选需要替换的内容，并生成符合要求的替代方案。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Generate variations from performance data",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "read "
+            },
+            {
+              "kind": "slot",
+              "text": "@ads-performance.csv"
+            },
+            {
+              "kind": "text",
+              "text": ", find the underperforming "
+            },
+            {
+              "kind": "slot",
+              "text": "headlines"
+            },
+            {
+              "kind": "text",
+              "text": ", and generate "
+            },
+            {
+              "kind": "slot",
+              "text": "20"
+            },
+            {
+              "kind": "text",
+              "text": " new variations that stay under "
+            },
+            {
+              "kind": "slot",
+              "text": "90"
+            },
+            {
+              "kind": "text",
+              "text": " characters"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "State the constraint at the start so generation stays within the limit. Claude reads the metrics, picks what to replace, and produces alternatives that fit."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "turn-a-recurring-task",
+      "phase": "operate",
+      "category": "Automate",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "将重复任务转化为 skill",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "为此项目创建一个 /"
+            },
+            {
+              "kind": "slot",
+              "text": "precommit"
+            },
+            {
+              "kind": "text",
+              "text": " skill，用于"
+            },
+            {
+              "kind": "slot",
+              "text": "运行 linter 和测试，然后起草提交信息"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "只需说明一次步骤，即可作为命令反复使用。Claude 会编写一个团队中任何人都能运行的 skill。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Turn a recurring task into a skill",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "create a /"
+            },
+            {
+              "kind": "slot",
+              "text": "precommit"
+            },
+            {
+              "kind": "text",
+              "text": " skill for this project that "
+            },
+            {
+              "kind": "slot",
+              "text": "runs the linter and tests, then drafts a commit message"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Name the steps once; reuse them as a command. Claude writes a skill anyone on your team can run."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-a-hook-for",
+      "phase": "operate",
+      "category": "Automate",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "为重复行为添加 hook",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "编写一个 hook，在每次"
+            },
+            {
+              "kind": "slot",
+              "text": "编辑 .ts 或 .tsx 文件"
+            },
+            {
+              "kind": "text",
+              "text": "后"
+            },
+            {
+              "kind": "slot",
+              "text": "运行 prettier"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "hook 能让某个行为自动发生，而不必每次都记得提出要求。描述触发条件和操作，Claude 就会编写 hook 配置。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Add a hook for repeat behavior",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "write a hook that "
+            },
+            {
+              "kind": "slot",
+              "text": "runs prettier"
+            },
+            {
+              "kind": "text",
+              "text": " after every "
+            },
+            {
+              "kind": "slot",
+              "text": "edit to a .ts or .tsx file"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Hooks make a behavior automatic instead of something you have to remember to ask for. Describe the trigger and action and Claude writes the hook configuration."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "connect-a-tool-with",
+      "phase": "operate",
+      "category": "Automate",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "使用 MCP 连接工具",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "通过 MCP 连接"
+            },
+            {
+              "kind": "slot",
+              "text": "我们的错误跟踪器"
+            },
+            {
+              "kind": "text",
+              "text": "，以便能直接读取其"
+            },
+            {
+              "kind": "slot",
+              "text": "堆栈跟踪"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "一次性连接数据源，而不是每个会话都粘贴数据。完成 MCP 设置后，当您询问相关内容时，Claude 会直接从该工具读取数据。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Connect a tool with MCP",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "connect "
+            },
+            {
+              "kind": "slot",
+              "text": "our error tracker"
+            },
+            {
+              "kind": "text",
+              "text": " via MCP so you can read its "
+            },
+            {
+              "kind": "slot",
+              "text": "stack traces"
+            },
+            {
+              "kind": "text",
+              "text": " directly"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Connect the source once instead of pasting data every session. After MCP setup, Claude reads from the tool directly when you ask about it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "capture-what-to-remember",
+      "phase": "operate",
+      "category": "Automate",
+      "starter": null,
+      "text": {
+        "zh": {
+          "title": "记录下次需要记住的内容",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "总结我们在本次会话中做了什么，并建议向 CLAUDE.md 添加哪些内容"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "趁还没忘记时询问。Claude 知道它在本次会话中需要摸索出哪些内容，并会建议添加到 CLAUDE.md 的条目，让下一个会话从这些上下文开始。"
+            }
+          ]
+        },
+        "en": {
+          "title": "Capture what to remember for next time",
+          "prompt": [
+            {
+              "kind": "text",
+              "text": "summarize what we did this session and suggest what to add to CLAUDE.md"
+            }
+          ],
+          "why": [
+            {
+              "kind": "text",
+              "text": "Ask before you forget. Claude knows what it had to figure out this session and proposes CLAUDE.md entries so the next session starts with that context."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
