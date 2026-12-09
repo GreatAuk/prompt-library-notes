@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#d9d4c7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.zh.webmanifest" />
+    <title>提示词小本子</title>
+    <script>
+      // Pick the install name before the browser reads the manifest; the app keeps it in sync afterwards.
+      ;(function () {
+        var lang = null
+        try { lang = localStorage.getItem('pln.lang') } catch (e) {}
+        if (lang !== 'zh' && lang !== 'en') lang = /^zh/i.test((navigator.languages || [navigator.language])[0] || '') ? 'zh' : 'en'
+        if (lang === 'en') {
+          var link = document.querySelector('link[rel=manifest]')
+          link.setAttribute('href', link.getAttribute('href').replace('manifest.zh.', 'manifest.en.'))
+          document.title = 'Prompt Notes'
+          document.documentElement.lang = 'en'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

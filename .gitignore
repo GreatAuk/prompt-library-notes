@@ -1,0 +1,4 @@
+node_modules
+dist
+.prototype-cache
+src/fonts/generated
