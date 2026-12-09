@@ -2,8 +2,8 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
-// GitHub Pages serves the app from /<repo>/.
-const BASE = '/prompt-library-notes/'
+// GitHub Pages serves the app from /<repo>/; other hosts (Netlify) override it via BASE_PATH.
+const BASE = process.env.BASE_PATH ?? '/prompt-library-notes/'
 
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'build' || isPreview ? BASE : '/',
